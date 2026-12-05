@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdeef3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="门岛COS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>门岛二次元COS馆 · 角色单</title>
+<meta name="description" content="门岛二次元COS馆角色单：角色、皮肤、尺码与真实COS服装图片对照，支持搜索、分类与可外租筛选。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="scallop" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">门岛</div>
+    <div class="brand-text">
+      <h1>门岛二次元COS馆</h1>
+      <p>角色单 · COS服装图鉴 <span id="stats" class="stats"></span></p>
+    </div>
+  </div>
+  <details class="notice">
+    <summary>📌 到店须知</summary>
+    <p id="notice-text"></p>
+  </details>
+</header>
+
+<div class="toolbar">
+  <div class="searchrow">
+    <input id="search" type="search" placeholder="搜角色 / 皮肤 / 作品…" autocomplete="off" enterkeyhint="search">
+    <button id="rent-toggle" class="rent-toggle" type="button" aria-pressed="false">只看可外租</button>
+  </div>
+  <nav id="cats" class="cats" aria-label="作品分类"></nav>
+</div>
+
+<main>
+  <p id="result-count" class="result-count" role="status"></p>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden>
+    <p>没有找到匹配的角色～</p>
+    <p class="empty-sub">换个关键词，或清除筛选试试</p>
+  </div>
+</main>
+
+<button id="backtop" class="backtop" type="button" aria-label="回到顶部" hidden>↑</button>
+
+<footer class="foot">
+  <p>图片来自公开网络搜索，仅供款式参考，版权归原作者所有。</p>
+  <p>粉色标记 = 可外租（有押金，当天 22:00 前归还）· 码数以门店为准</p>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" data-close aria-label="关闭">✕</button>
+    <div class="modal-imgwrap"><img id="modal-img" alt=""></div>
+    <div class="modal-body">
+      <h2 id="modal-title"></h2>
+      <p id="modal-sub" class="modal-sub"></p>
+      <div id="modal-badges" class="badges"></div>
+      <p id="modal-rent" class="modal-rent"></p>
+      <a id="modal-link" class="modal-link" target="_blank" rel="noopener">🔍 搜更多同款 COS 图</a>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
